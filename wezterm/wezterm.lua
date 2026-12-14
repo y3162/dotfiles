@@ -3,11 +3,16 @@ local config = wezterm.config_builder()
 
 config.automatically_reload_config = true
 
+config.font_dirs = { "/System/Applications/Utilities/Terminal.app/Contents/Resources/Fonts" }
+config.font = wezterm.font_with_fallback({
+    { family = "SF Mono", weight = "Regular", style = "Italic" },
+    "Hiragino Sans",
+})
 config.font_size = 14.0
 config.use_ime = true
 config.window_background_opacity = 0.85
 config.macos_window_background_blur = 0
-config.window_decorations = "RESIZE"
+config.window_decorations = "TITLE|RESIZE"
 
 wezterm.on("format-tab-title", function(tab, tabs, panes, config, hover, max_width)
     local background = "#5c6d74"
